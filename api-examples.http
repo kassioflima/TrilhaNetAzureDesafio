@@ -1,0 +1,158 @@
+### API Sistema de RH - Exemplos de Requisições ###
+
+@baseUrl = https://localhost:7090
+# Para produção, substitua por: https://app-sistema-rh.azurewebsites.net
+
+### 1. Listar todos os funcionários
+GET {{baseUrl}}/Funcionario
+Accept: application/json
+
+### 2. Obter funcionário por ID
+GET {{baseUrl}}/Funcionario/1
+Accept: application/json
+
+### 3. Criar novo funcionário
+POST {{baseUrl}}/Funcionario
+Content-Type: application/json
+
+{
+  "nome": "João Silva",
+  "endereco": "Rua das Flores, 123 - São Paulo/SP",
+  "ramal": "1234",
+  "emailProfissional": "joao.silva@empresa.com",
+  "departamento": "TI",
+  "salario": 5000.00,
+  "dataAdmissao": "2023-01-15T08:00:00.000Z"
+}
+
+### 4. Criar funcionário com dados mínimos
+POST {{baseUrl}}/Funcionario
+Content-Type: application/json
+
+{
+  "nome": "Maria Santos",
+  "endereco": "Av. Paulista, 456 - São Paulo/SP",
+  "ramal": "5678",
+  "emailProfissional": "maria.santos@empresa.com",
+  "departamento": "RH",
+  "salario": 4500.00
+}
+
+### 5. Criar funcionário com dados inválidos (para testar validação)
+POST {{baseUrl}}/Funcionario
+Content-Type: application/json
+
+{
+  "nome": "",
+  "endereco": "Rua sem nome",
+  "ramal": "123456789012345",
+  "emailProfissional": "email-invalido",
+  "departamento": "",
+  "salario": -1000
+}
+
+### 6. Atualizar funcionário existente
+PUT {{baseUrl}}/Funcionario/1
+Content-Type: application/json
+
+{
+  "nome": "João Silva Santos",
+  "endereco": "Rua das Flores, 123 - Apt 45 - São Paulo/SP",
+  "ramal": "1234",
+  "emailProfissional": "joao.santos@empresa.com",
+  "departamento": "Tecnologia",
+  "salario": 5500.00,
+  "dataAdmissao": "2023-01-15T08:00:00.000Z"
+}
+
+### 7. Atualizar funcionário inexistente (deve retornar 404)
+PUT {{baseUrl}}/Funcionario/999
+Content-Type: application/json
+
+{
+  "nome": "Funcionário Inexistente",
+  "endereco": "Endereço Qualquer",
+  "ramal": "0000",
+  "emailProfissional": "inexistente@empresa.com",
+  "departamento": "Nenhum",
+  "salario": 1000.00
+}
+
+### 8. Atualizar funcionário com dados inválidos
+PUT {{baseUrl}}/Funcionario/1
+Content-Type: application/json
+
+{
+  "nome": "",
+  "endereco": "",
+  "ramal": "",
+  "emailProfissional": "email-sem-formato",
+  "departamento": "",
+  "salario": -500
+}
+
+### 9. Deletar funcionário
+DELETE {{baseUrl}}/Funcionario/1
+Accept: application/json
+
+### 10. Deletar funcionário inexistente (deve retornar 404)
+DELETE {{baseUrl}}/Funcionario/999
+Accept: application/json
+
+### Exemplos de Funcionários para Teste ###
+
+### Funcionário do Departamento Financeiro
+POST {{baseUrl}}/Funcionario
+Content-Type: application/json
+
+{
+  "nome": "Ana Costa",
+  "endereco": "Rua dos Bancários, 789 - Rio de Janeiro/RJ",
+  "ramal": "2345",
+  "emailProfissional": "ana.costa@empresa.com",
+  "departamento": "Financeiro",
+  "salario": 6000.00,
+  "dataAdmissao": "2022-03-20T08:00:00.000Z"
+}
+
+### Funcionário do Departamento Vendas
+POST {{baseUrl}}/Funcionario
+Content-Type: application/json
+
+{
+  "nome": "Carlos Oliveira",
+  "endereco": "Av. Comercial, 321 - Belo Horizonte/MG",
+  "ramal": "3456",
+  "emailProfissional": "carlos.oliveira@empresa.com",
+  "departamento": "Vendas",
+  "salario": 4000.00,
+  "dataAdmissao": "2023-06-10T08:00:00.000Z"
+}
+
+### Funcionário do Departamento Marketing
+POST {{baseUrl}}/Funcionario
+Content-Type: application/json
+
+{
+  "nome": "Fernanda Lima",
+  "endereco": "Rua Criativa, 654 - Porto Alegre/RS",
+  "ramal": "4567",
+  "emailProfissional": "fernanda.lima@empresa.com",
+  "departamento": "Marketing",
+  "salario": 4800.00,
+  "dataAdmissao": "2023-02-01T08:00:00.000Z"
+}
+
+### Funcionário com salário alto
+POST {{baseUrl}}/Funcionario
+Content-Type: application/json
+
+{
+  "nome": "Roberto Diretor",
+  "endereco": "Av. Executiva, 1000 - São Paulo/SP",
+  "ramal": "0001",
+  "emailProfissional": "roberto.diretor@empresa.com",
+  "departamento": "Diretoria",
+  "salario": 15000.00,
+  "dataAdmissao": "2020-01-01T08:00:00.000Z"
+}
